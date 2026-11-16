@@ -54,7 +54,7 @@ PrefabInstance:
       objectReference: {fileID: 2100000, guid: 65940ed1fb90f3218ba7c6329a766b5d, type: 2}
     - target: {fileID: 919132149155446097, guid: 36b11d88a9fcea15c8040ee247ec34b6, type: 3}
       propertyPath: m_Name
-      value: card-base-model
+      value: Card
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -63,6 +63,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 36b11d88a9fcea15c8040ee247ec34b6, type: 3}
       insertIndex: -1
       addedObject: {fileID: 4891840890951568744}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 36b11d88a9fcea15c8040ee247ec34b6, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: -4233730420742324241}
   m_SourcePrefab: {fileID: 100100000, guid: 36b11d88a9fcea15c8040ee247ec34b6, type: 3}
 --- !u!1 &3825935023988763491 stripped
 GameObject:
@@ -81,3 +84,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 99f102aa15a6d67338e353bb911d974e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CardData
+--- !u!114 &-4233730420742324241
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3825935023988763491}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ac47c0a9c024e7e5695683cdc3322d0c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CardSprite

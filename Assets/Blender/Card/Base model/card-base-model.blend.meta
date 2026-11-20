@@ -7,6 +7,16 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
+      name: Back
+    second: {fileID: 2100000, guid: dda1bbe2498ecb80181dac8b55ab47e7, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Front Top
+    second: {fileID: 2100000, guid: be32dee27ef2e9350a238f5bb5cd27cf, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
       name: Material.001
     second: {fileID: 2100000, guid: d13c0b691e0ab488f99a7897452cb9a8, type: 2}
   materials:

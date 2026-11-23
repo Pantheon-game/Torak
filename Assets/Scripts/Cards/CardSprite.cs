@@ -1,16 +1,36 @@
+using System;
+using System.Linq;
 using UnityEngine;
 
 public class CardSprite : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    private CardData data;
+    private bool rendered = false;
+    [SerializeField] private Renderer cardRenderer;
+    [SerializeField] private const int frontMaterialIndex = 0;
+
     void Start()
     {
-        
+        data = GetComponent<CardData>();
+        if (!string.IsNullOrEmpty(data.suit))
+        {
+            UpdateMat();
+        }
     }
-
-    // Update is called once per frame
+    
     void Update()
     {
-        
+        if (!rendered && !string.IsNullOrEmpty(data.suit))
+        {
+            UpdateMat();
+        }
+    }
+
+    void UpdateMat()
+    {
+        var mat = cardRenderer.materials[frontMaterialIndex];
+        mat.SetTexture("_BaseTex", Resources.Load<Texture2D>($"Card fronts/{data.front}"));
+        mat.SetTexture("_TopTex",  Resources.Load<Texture2D>($"Card tops/{data.suit_type}/{data.strength}-{data.suit}"));
+        rendered = true;
     }
 }

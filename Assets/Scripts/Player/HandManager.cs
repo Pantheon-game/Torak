@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -60,6 +61,9 @@ public class HandManager : MonoBehaviour
     {
         Transform origin = spawnPoint != null ? spawnPoint : transform;
         GameObject card = Instantiate(cardPrefab, origin.position, origin.rotation);
+        CardData cardData = card.GetComponent<CardData>();
+        cardData.suit = GlobalManager.suits[UnityEngine.Random.Range(0, GlobalManager.suits.Length)];
+        cardData.strength = GlobalManager.ranks[UnityEngine.Random.Range(0, GlobalManager.ranks.Length)];
         handCards.Add(card);
         localCenters[card] = MeasureLocalCenter(card);
     }

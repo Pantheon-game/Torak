@@ -66,6 +66,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 36b11d88a9fcea15c8040ee247ec34b6, type: 3}
       insertIndex: -1
       addedObject: {fileID: -4233730420742324241}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 36b11d88a9fcea15c8040ee247ec34b6, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 8375490173360480005}
   m_SourcePrefab: {fileID: 100100000, guid: 36b11d88a9fcea15c8040ee247ec34b6, type: 3}
 --- !u!1 &3825935023988763491 stripped
 GameObject:
@@ -84,6 +87,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 99f102aa15a6d67338e353bb911d974e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CardData
+  suit: 
+  suit_type: Basic
+  strength: 
+  front: Basic
 --- !u!114 &-4233730420742324241
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -96,3 +103,31 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ac47c0a9c024e7e5695683cdc3322d0c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CardSprite
+  cardRenderer: {fileID: 4335057658482680186}
+--- !u!95 &8375490173360480005
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3825935023988763491}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 1ebf6373ac2b6b2af912764d807d7b98, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
+--- !u!137 &4335057658482680186 stripped
+SkinnedMeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 427892040499214152, guid: 36b11d88a9fcea15c8040ee247ec34b6, type: 3}
+  m_PrefabInstance: {fileID: 4168392014865258034}
+  m_PrefabAsset: {fileID: 0}

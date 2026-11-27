@@ -11,12 +11,12 @@ public class CardData : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
 
     public void OnPointerEnter(PointerEventData eventData)
     {
-        Debug.Log("pointer enter");
+        anim_controller.SetTrigger("Hover");
     }
 
     public void OnPointerExit(PointerEventData eventData)
     {
-        Debug.Log("pointer exit");
+        anim_controller.SetTrigger("UnHover");
     }
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created

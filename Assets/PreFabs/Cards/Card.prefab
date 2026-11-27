@@ -69,6 +69,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 36b11d88a9fcea15c8040ee247ec34b6, type: 3}
       insertIndex: -1
       addedObject: {fileID: 8375490173360480005}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 36b11d88a9fcea15c8040ee247ec34b6, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 8422160454531748453}
   m_SourcePrefab: {fileID: 100100000, guid: 36b11d88a9fcea15c8040ee247ec34b6, type: 3}
 --- !u!1 &3825935023988763491 stripped
 GameObject:
@@ -87,6 +90,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 99f102aa15a6d67338e353bb911d974e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CardData
+  anim_controller: {fileID: 0}
   suit: 
   suit_type: Basic
   strength: 
@@ -126,6 +130,27 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!65 &8422160454531748453
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3825935023988763491}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.07021487, y: 0.09852089, z: 0.0031442642}
+  m_Center: {x: -0.00030440092, y: 0.050185993, z: -0.00022029877}
 --- !u!137 &4335057658482680186 stripped
 SkinnedMeshRenderer:
   m_CorrespondingSourceObject: {fileID: 427892040499214152, guid: 36b11d88a9fcea15c8040ee247ec34b6, type: 3}

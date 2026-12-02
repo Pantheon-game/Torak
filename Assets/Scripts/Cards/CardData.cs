@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.EventSystems;
 
-public class CardData : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
+public class CardData : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler, IPointerClickHandler
 {
     [SerializeField] public Animator anim_controller;
     public string suit;
@@ -17,6 +17,11 @@ public class CardData : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
     public void OnPointerExit(PointerEventData eventData)
     {
         anim_controller.SetTrigger("UnHover");
+    }
+
+    public void OnPointerClick(PointerEventData eventData)
+    {
+        
     }
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created

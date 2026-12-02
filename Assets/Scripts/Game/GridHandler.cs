@@ -12,7 +12,6 @@ public class GridHandler : MonoBehaviour
     [SerializeField] private GameObject base_obj;
     private float spacing_z = 0.1f;
     private float spacing_x = 0.15f;
-
     private int width = 3;
     private int height = 2;
 
@@ -20,13 +19,13 @@ public class GridHandler : MonoBehaviour
 
     void Start()
     {
-        for (int row = 0; row < width; row++)
+        for (int i = 0; i < width; i++)
         {
             List<GridCell> tmp_row = new List<GridCell>();
 
-            for (int col = 0; col < height; col++)
+            for (int a = 0; a < height; a++)
             {
-                Vector3 offset = new Vector3(col * spacing_x, 0f, -row * spacing_z);
+                Vector3 offset = new Vector3(a * spacing_x, 0f, -i * spacing_z);
 
                 GridCell cell = new GridCell
                 {

@@ -430,6 +430,7 @@ GameObject:
   - component: {fileID: 454330077}
   - component: {fileID: 454330079}
   - component: {fileID: 454330080}
+  - component: {fileID: 454330081}
   m_Layer: 0
   m_Name: GameHandler
   m_TagString: Untagged
@@ -511,8 +512,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   base_obj: {fileID: 1893314559}
-  spacing_z: 0.1
-  spacing_x: 0.15
+--- !u!114 &454330081
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 454330076}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 44e09b324dcbb7ff6ae47fa21481c528, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GlobalManager
+  selected_card: {fileID: 0}
 --- !u!1 &832575517
 GameObject:
   m_ObjectHideFlags: 0

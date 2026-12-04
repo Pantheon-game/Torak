@@ -13,15 +13,51 @@ public class GridSlot : MonoBehaviour, IPointerClickHandler, IPointerEnterHandle
 
     public void OnPointerClick(PointerEventData eventData)
     {
-        if (GlobalManager.selected_card != null)
+        if (GlobalManager.selected_card == null || top_card != null)
+        {
+            return;
+        }
+
+        if (base_card == null)
         {
             Transform card = GlobalManager.selected_card.transform;
             card.SetParent(parent.transform);
-            card.localPosition = Vector3.zero;
+            card.localPosition = new Vector3(0, 0.001f, 0);
             card.localRotation = Quaternion.LookRotation(Vector3.up, Vector3.right);
             handManager.ReleaseCard(GlobalManager.selected_card);
+            base_card = GlobalManager.selected_card;
             GlobalManager.selected_card = null;
         }
+        else
+        {
+            CardData base_data = base_card.GetComponent<CardData>();
+            CardData top_data = GlobalManager.selected_card.GetComponent<CardData>();
+
+            if (base_data.suit == top_data.suit && GlobalManager.getStenght(top_data.strength) > GlobalManager.getStenght(base_data.strength))
+            {
+                killCard();
+            }
+            else if (top_data.suit == GlobalManager.trump && base_data.suit != GlobalManager.trump)
+            {
+                killCard();
+            }
+            else //show you can't do that
+            {
+                
+            }
+        }
+    }
+
+    private void killCard() //Top card stronger, kills bottom card
+    {
+        top_card = GlobalManager.selected_card;
+        Transform card = GlobalManager.selected_card.transform;
+        card.SetParent(parent.transform);
+        card.localPosition = new Vector3(0, 0.0011f, 0);
+        card.localRotation = Quaternion.LookRotation(Vector3.up, Vector3.right);
+        handManager.ReleaseCard(GlobalManager.selected_card);
+        base_card = GlobalManager.selected_card;
+        GlobalManager.selected_card = null;
     }
 
     public void OnPointerEnter(PointerEventData eventData)

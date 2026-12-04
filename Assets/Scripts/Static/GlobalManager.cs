@@ -7,4 +7,10 @@ public static class GlobalManager {
     public static List<int> card_ids = new List<int>();
 
     public static GameObject selected_card;
+    public static string trump = suits[UnityEngine.Random.Range(0, suits.Length)];
+
+    public static int getStenght(string strength)
+    {
+        return System.Array.IndexOf(ranks, strength);
+    }
 }

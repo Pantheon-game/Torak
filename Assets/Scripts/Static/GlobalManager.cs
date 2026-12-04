@@ -7,6 +7,8 @@ public class GlobalManager : MonoBehaviour {
     public static readonly string[] ranks = { "2", "3", "4", "5", "6", "7", "8", "9", "10", "Jack", "Queen", "King", "Ace" };
     public static List<int> card_ids = new List<int>();
 
+    public GameObject selected_card;
+
     void Awake() {
         if (Instance != null) { Destroy(gameObject); return; }
         Instance = this;

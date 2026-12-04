@@ -68,6 +68,14 @@ public class HandManager : MonoBehaviour
         localCenters[card] = MeasureLocalCenter(card);
     }
 
+    public void ReleaseCard(GameObject card)
+    {
+        int index = handCards.IndexOf(card);
+        if (index < 0) return;
+        handCards.RemoveAt(index);
+        localCenters.Remove(card);
+    }
+
     public void RemoveCard(int index)
     {
         if (index < 0 || index >= handCards.Count) return;
@@ -79,7 +87,7 @@ public class HandManager : MonoBehaviour
     public void RemoveCard(GameObject card)
     {
         int index = handCards.IndexOf(card);
-        if (index >= 0) RemoveCard(index);
+        RemoveCard(index);
     }
 
     // Center of all mesh bounds, expressed in the card root's local space.

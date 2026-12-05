@@ -8,6 +8,7 @@ public static class GlobalManager {
 
     public static GameObject selected_card;
     public static string trump = suits[UnityEngine.Random.Range(0, suits.Length)];
+    public static GridHandler gridHandler;
 
     public static int getStenght(string strength)
     {

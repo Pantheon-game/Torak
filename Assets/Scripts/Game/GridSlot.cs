@@ -22,7 +22,7 @@ public class GridSlot : MonoBehaviour, IPointerClickHandler, IPointerEnterHandle
         {
             Transform card = GlobalManager.selected_card.transform;
             card.SetParent(parent.transform);
-            card.localPosition = new Vector3(0, 0.001f, 0);
+            card.localPosition = new Vector3(0, 0, 0);
             card.localRotation = Quaternion.LookRotation(Vector3.up, Vector3.right);
             handManager.ReleaseCard(GlobalManager.selected_card);
             base_card = GlobalManager.selected_card;
@@ -30,22 +30,41 @@ public class GridSlot : MonoBehaviour, IPointerClickHandler, IPointerEnterHandle
         }
         else
         {
-            CardData base_data = base_card.GetComponent<CardData>();
-            CardData top_data = GlobalManager.selected_card.GetComponent<CardData>();
-
-            if (base_data.suit == top_data.suit && GlobalManager.getStenght(top_data.strength) > GlobalManager.getStenght(base_data.strength))
-            {
-                killCard();
-            }
-            else if (top_data.suit == GlobalManager.trump && base_data.suit != GlobalManager.trump)
+            if (canKill())
             {
                 killCard();
             }
             else //show you can't do that
             {
-                
+                // todo: add shit here
             }
         }
+    }
+
+    public bool canKill()
+    {
+        CardData base_data = base_card.GetComponent<CardData>();
+        CardData top_data = GlobalManager.selected_card.GetComponent<CardData>();
+
+        if ((top_data.suit == GlobalManager.trump && base_data.suit != GlobalManager.trump) 
+            || (base_data.suit == top_data.suit && GlobalManager.getStenght(top_data.strength) > GlobalManager.getStenght(base_data.strength)))
+        {
+            return true;
+        }
+        else
+        {
+            return false;
+        }
+    }
+
+    public void hoverCard(bool isBase)
+    {
+        Transform card = GlobalManager.selected_card.transform;
+        card.SetParent(parent.transform);
+        if (isBase) {card.localPosition = new Vector3(0, 0, 0);}
+        else {card.localPosition = new Vector3(-0.025f, 0.0001f, 0);}
+        card.localRotation = Quaternion.LookRotation(Vector3.up, Vector3.right);
+        handManager.ReleaseCard(GlobalManager.selected_card);
     }
 
     private void killCard() //Top card stronger, kills bottom card
@@ -53,16 +72,22 @@ public class GridSlot : MonoBehaviour, IPointerClickHandler, IPointerEnterHandle
         top_card = GlobalManager.selected_card;
         Transform card = GlobalManager.selected_card.transform;
         card.SetParent(parent.transform);
-        card.localPosition = new Vector3(0, 0.0011f, 0);
+        card.localPosition = new Vector3(0, 0.0001f, 0);
         card.localRotation = Quaternion.LookRotation(Vector3.up, Vector3.right);
         handManager.ReleaseCard(GlobalManager.selected_card);
-        base_card = GlobalManager.selected_card;
         GlobalManager.selected_card = null;
     }
 
     public void OnPointerEnter(PointerEventData eventData)
     {
-        
+        if (base_card != null && GlobalManager.selected_card != null && canKill())
+        {
+            hoverCard(false);
+        }
+        else if (!handler.hasCardsPlaced())
+        {
+            hoverCard(true);
+        }
     }
 
     public void OnPointerExit(PointerEventData eventData)

@@ -14,7 +14,10 @@ public class CardData : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
 
     public void OnPointerEnter(PointerEventData eventData)
     {
-        anim_controller.SetTrigger("Hover");
+        if (GlobalManager.selected_card != parent)
+        {
+            anim_controller.SetTrigger("Hover");
+        }
     }
 
     public void OnPointerExit(PointerEventData eventData)
@@ -30,6 +33,25 @@ public class CardData : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
         if (GlobalManager.selected_card == null)
         {
             GlobalManager.selected_card = parent;
+            anim_controller.SetTrigger("UnHover");
+            if (GlobalManager.gridHandler.hasCardsPlaced())
+            {
+                for (int i = 0; i < GlobalManager.gridHandler.width; i++)
+                {
+                    for (int a = 0; a < GlobalManager.gridHandler.height; a++)
+                    {
+                        if (GlobalManager.gridHandler.grid[i][a].script.base_card != null && GlobalManager.gridHandler.grid[i][a].script.canKill())
+                        {
+                            GlobalManager.gridHandler.grid[i][a].script.hoverCard(false);
+                            return;
+                        }
+                    }
+                }
+            }
+            else
+            {
+                GlobalManager.gridHandler.grid[0][0].script.hoverCard(true);
+            }
         }
     }
 

@@ -13,13 +13,14 @@ public class GridHandler : MonoBehaviour
     [SerializeField] private HandManager handManager;
     private float spacing_z = 0.1f;
     private float spacing_x = 0.15f;
-    private int width = 3;
-    private int height = 2;
+    public int width = 3;
+    public int height = 2;
 
     public List<List<GridCell>> grid = new List<List<GridCell>>();
 
     void Start()
     {
+        GlobalManager.gridHandler = this;
         for (int i = 0; i < width; i++)
         {
             List<GridCell> tmp_row = new List<GridCell>();
@@ -41,5 +42,20 @@ public class GridHandler : MonoBehaviour
 
             grid.Add(tmp_row);
         }
+    }
+
+    public bool hasCardsPlaced()
+    {
+        for (int i = 0; i < width; i++)
+        {
+            for (int a = 0; a < height; a++)
+            {
+                if (grid[i][a].script.base_card != null)
+                {
+                    return true;
+                }
+            }
+        }
+        return false;
     }
 }

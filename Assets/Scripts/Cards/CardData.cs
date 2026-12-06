@@ -40,9 +40,15 @@ public class CardData : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
                 {
                     for (int a = 0; a < GlobalManager.gridHandler.height; a++)
                     {
+                        // These will track the player turn as well in the future
                         if (GlobalManager.gridHandler.grid[i][a].script.base_card != null && GlobalManager.gridHandler.grid[i][a].script.canKill())
                         {
                             GlobalManager.gridHandler.grid[i][a].script.hoverCard(false);
+                            return;
+                        }
+                        else if (GlobalManager.gridHandler.grid[i][a].script.base_card == null)
+                        {
+                            GlobalManager.gridHandler.grid[i][a].script.hoverCard(true);
                             return;
                         }
                     }

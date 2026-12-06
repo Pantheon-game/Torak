@@ -512,6 +512,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   base_obj: {fileID: 1893314559}
   handManager: {fileID: 835837804}
+  width: 3
+  height: 2
 --- !u!1 &832575517
 GameObject:
   m_ObjectHideFlags: 0
@@ -683,7 +685,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1226082445885433323, guid: 101ff189b32a8c83bbc4cc2c5009c8a2, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -7.0391
+      value: -6.782
       objectReference: {fileID: 0}
     - target: {fileID: 1226082445885433323, guid: 101ff189b32a8c83bbc4cc2c5009c8a2, type: 3}
       propertyPath: m_LocalRotation.w

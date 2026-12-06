@@ -80,11 +80,15 @@ public class GridSlot : MonoBehaviour, IPointerClickHandler, IPointerEnterHandle
 
     public void OnPointerEnter(PointerEventData eventData)
     {
-        if (base_card != null && GlobalManager.selected_card != null && canKill())
+        if (base_card != null && GlobalManager.selected_card != null && canKill() && top_card == null)
         {
             hoverCard(false);
         }
-        else if (!handler.hasCardsPlaced())
+        else if (!handler.hasCardsPlaced() && GlobalManager.selected_card != null)
+        {
+            hoverCard(true);
+        }
+        else if (GlobalManager.selected_card != null && base_card == null)
         {
             hoverCard(true);
         }
